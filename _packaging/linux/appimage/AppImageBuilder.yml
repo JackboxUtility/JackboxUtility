@@ -1,7 +1,7 @@
 # appimage-builder recipe see https://appimage-builder.readthedocs.io for details
 version: 1
 AppDir:
-  path: /home/alexis/desktop_apps/JackboxUtility/dev/JackboxUtility/_packaging/linux/appimage/AppDir
+  path: ./AppDir
   app_info:
     id: com.JackboxUtility.JackboxUtility_App
     name: JackboxUtility
@@ -12,32 +12,15 @@ AppDir:
   apt:
     arch:
     - amd64
-    allow_unauthenticated: true
     sources:
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy main restricted
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy-updates main restricted
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy universe
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy-updates universe
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy multiverse
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy-updates multiverse
-    - sourceline: deb http://fr.archive.ubuntu.com/ubuntu/ jammy-backports main restricted
-        universe multiverse
-    - sourceline: deb http://security.ubuntu.com/ubuntu jammy-security main restricted
-    - sourceline: deb http://security.ubuntu.com/ubuntu jammy-security universe
-    - sourceline: deb http://security.ubuntu.com/ubuntu jammy-security multiverse
-    - sourceline: deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu   jammy
-        stable
-    - sourceline: deb [arch=amd64,arm64,armhf] http://packages.microsoft.com/repos/code
-        stable main
-    - sourceline: deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg]
-        https://brave-browser-apt-release.s3.brave.com/ stable main
-    - sourceline: deb https://download.mono-project.com/repo/ubuntu stable-focal main
-    - sourceline: deb https://ppa.launchpadcontent.net/obsproject/obs-studio/ubuntu/
-        jammy main
+    - sourceline: deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/ubuntu/ jammy main restricted universe multiverse
+    - sourceline: deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/ubuntu/ jammy-updates main restricted universe multiverse
+    - sourceline: deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/ubuntu/ jammy-backports main restricted universe multiverse
+    - sourceline: deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://security.ubuntu.com/ubuntu jammy-security main restricted universe multiverse
     include:
-    - libc6:amd64
     - libmpv-dev 
     - mpv
+    - libjson-glib-1.0-0
   files:
     include: []
     exclude:

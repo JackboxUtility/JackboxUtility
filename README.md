@@ -37,7 +37,16 @@ With this app, you will be able to download translation patches for your Jackbox
 
 **⚠ If you want your app to always be the latest version, you should download the auto-updater from [here](https://github.com/AlexisL61/JackboxUtilityUpdater/releases).**
 
-After downloading the auto-updater or any release of the application, all you need to do is unzip the downloaded .zip file and run the `JackboxUtility` (or `jackbox_patcher`).
+On Linux, download `JackboxUtility_Linux.AppImage`, make it executable, and launch it:
+
+```sh
+chmod +x JackboxUtility_Linux.AppImage
+./JackboxUtility_Linux.AppImage
+```
+
+If your distribution does not support AppImage's FUSE mount, run it with `--appimage-extract-and-run`.
+
+Alternatively, download and unzip the Linux `.zip` bundle and run `JackboxUtility`. On Windows and macOS, unzip the downloaded release and run `JackboxUtility` (or `jackbox_patcher`).
 
 ### Tutorial
 
