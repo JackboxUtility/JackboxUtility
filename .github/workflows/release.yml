@@ -112,6 +112,8 @@ jobs:
      - name: Build linux
        working-directory: ./jackbox_patcher
        run: flutter build linux --build-name ${{ needs.retrievingVersion.outputs.version }} -t ./lib/main_release.dart
+     - name: Make Crashpad handler executable
+       run: find ./jackbox_patcher/build/linux/x64/release/bundle -type f -name crashpad_handler -exec chmod 755 {} +
      - name: Tar Linux bundle
        run: tar -cf linux.tar -C ./jackbox_patcher/build/linux/x64/release/bundle .
      - uses: actions/upload-artifact@v4
