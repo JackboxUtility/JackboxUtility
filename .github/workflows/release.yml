@@ -118,6 +118,8 @@ jobs:
        run: tar -cf linux.tar -C ./jackbox_patcher/build/linux/x64/release/bundle .
      - name: Build Linux AppImage
        run: bash ./_packaging/linux/appimage/build.sh ./jackbox_patcher/build/linux/x64/release/bundle ./JackboxUtility_Linux.AppImage
+     - name: Test Linux AppImage on Arch
+       run: bash ./_packaging/linux/appimage/test.sh ./JackboxUtility_Linux.AppImage
      - uses: actions/upload-artifact@v4
        with:
           name: build_linux

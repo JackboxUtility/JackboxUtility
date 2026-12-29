@@ -126,6 +126,8 @@ jobs:
           mkdir -p ./_packaging/linux/appimage/out
           cp ./JackboxUtility_Linux.AppImage ./_packaging/linux/appimage/out/JackboxUtility
           tar -cf linux.tar -C ./_packaging/linux/appimage/out .
+     - name: Test Linux AppImage on Arch
+       run: bash ./_packaging/linux/appimage/test.sh ./JackboxUtility_Linux.AppImage
      - uses: actions/upload-artifact@v4
        with:
           name: build_linux

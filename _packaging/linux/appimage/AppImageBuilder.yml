@@ -20,7 +20,11 @@ AppDir:
     include:
     - libmpv-dev 
     - mpv
+    - libgtk-3-0
     - libjson-glib-1.0-0
+    - gstreamer1.0-plugins-base
+    - gstreamer1.0-plugins-good
+    - gstreamer1.0-tools
   files:
     include: []
     exclude:
@@ -29,6 +33,13 @@ AppDir:
     - usr/share/doc/*/changelog.*
     - usr/share/doc/*/NEWS.*
     - usr/share/doc/*/TODO.*
+  runtime:
+    preserve:
+    - lib/crashpad_handler
+    - usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner
+    env:
+      GST_REGISTRY: /dev/null
+      GST_REGISTRY_UPDATE: "yes"
   test:
     fedora-30:
       image: appimagecrafters/tests-env:fedora-30
